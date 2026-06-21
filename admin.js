@@ -9,6 +9,40 @@ if (!user || user.role !== 'admin') {
 let allProducts = [];
 let allTopups = [];
 let allUsers = [];
+let productCategoryEdited = false;
+
+const categoryRules = [
+  {
+    category: 'office',
+    words: ['office', 'word', 'excel', 'powerpoint', 'account', 'invoice', 'pos', 'stock', 'บัญชี', 'ออฟฟิศ', 'เอกสาร', 'ขาย', 'สต็อก']
+  },
+  {
+    category: 'design',
+    words: ['design', 'photo', 'photoshop', 'illustrator', 'premiere', 'video', 'editor', 'graphic', 'canva', 'แต่งรูป', 'ตัดต่อ', 'กราฟิก', 'ออกแบบ']
+  },
+  {
+    category: 'utility',
+    words: ['tool', 'tools', 'utility', 'cleaner', 'driver', 'zip', 'rar', 'vpn', 'backup', 'repair', 'windows', 'เครื่องมือ', 'ไดรเวอร์', 'ล้างเครื่อง', 'สำรอง']
+  }
+];
+
+function inferCategoryFromText(text) {
+  const source = (text || '').toLowerCase();
+  for (const rule of categoryRules) {
+    if (rule.words.some(word => source.includes(word.toLowerCase()))) {
+      return rule.category;
+    }
+  }
+  return 'general';
+}
+
+function updateSuggestedCategory() {
+  if (productCategoryEdited) return;
+  const name = document.getElementById('prodName')?.value || '';
+  const file = document.getElementById('prodFile')?.files?.[0]?.name || '';
+  const suggested = inferCategoryFromText(`${name} ${file}`);
+  document.getElementById('prodCategory').value = suggested;
+}
 
 // ===== INITIALIZE =====
 async function init() {
@@ -160,6 +194,8 @@ function getCategoryLabel(category) {
 function openAddProductModal() {
   document.getElementById('addProductForm').reset();
   document.getElementById('prodFileName').textContent = '';
+  productCategoryEdited = false;
+  updateSuggestedCategory();
   document.getElementById('addProductModal').classList.add('active');
 }
 
@@ -176,6 +212,13 @@ document.getElementById('addProductModal').addEventListener('click', (e) => {
 document.getElementById('prodFile').addEventListener('change', (e) => {
   const fileName = e.target.files[0] ? e.target.files[0].name : '';
   document.getElementById('prodFileName').textContent = fileName;
+  updateSuggestedCategory();
+});
+
+document.getElementById('prodName').addEventListener('input', updateSuggestedCategory);
+
+document.getElementById('prodCategory').addEventListener('change', () => {
+  productCategoryEdited = true;
 });
 
 // Add product form submit
