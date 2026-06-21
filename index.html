@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ขายโปรแกรมทำงาน - แหล่งรวมโปรแกรมคุณภาพ">
+  <meta name="theme-color" content="#07070d">
+  <title>ขายโปรแกรมทำงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container fade-in">
+      <div class="auth-logo">
+        <div style="font-size:48px; margin-bottom:12px">🖥️</div>
+        <h1>ขายโปรแกรมทำงาน</h1>
+        <p>แหล่งรวมโปรแกรมคุณภาพสำหรับการทำงาน</p>
+      </div>
+
+      <div class="auth-card glass-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login" id="tab-login">เข้าสู่ระบบ</button>
+          <button class="auth-tab" data-tab="register" id="tab-register">สมัครสมาชิก</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label class="form-label" for="loginUsername">ชื่อผู้ใช้</label>
+            <input type="text" class="form-input" id="loginUsername" placeholder="ชื่อผู้ใช้" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">รหัสผ่าน</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="รหัสผ่าน" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">เข้าสู่ระบบ</button>
+        </form>
+
+        <!-- Register Form (hidden by default) -->
+        <form id="registerForm" class="auth-form" style="display:none">
+          <div class="form-group">
+            <label class="form-label" for="regDisplayName">ชื่อที่แสดง</label>
+            <input type="text" class="form-input" id="regDisplayName" placeholder="ชื่อที่แสดง" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regUsername">ชื่อผู้ใช้</label>
+            <input type="text" class="form-input" id="regUsername" placeholder="ชื่อผู้ใช้" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">รหัสผ่าน</label>
+            <input type="password" class="form-input" id="regPassword" placeholder="รหัสผ่านอย่างน้อย 4 ตัวอักษร" required minlength="4" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="registerBtn">สมัครสมาชิก</button>
+        </form>
+
+        <div class="auth-divider"><span>หรือ</span></div>
+
+        <button id="googleBtn" class="google-btn">
+          <svg width="20" height="20" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59a14.5 14.5 0 0 1 0-9.18l-7.98-6.19a24.04 24.04 0 0 0 0 21.56l7.98-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            <path fill="none" d="M0 0h48v48H0z"/>
+          </svg>
+          เข้าสู่ระบบด้วย Google
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating LINE Support Widget -->
+  <a href="https://line.me/ti/p/YM46mg6_QN" target="_blank" rel="noopener noreferrer" class="line-support-widget">
+    <div class="line-logo-container">
+      <svg viewBox="0 0 24 24">
+        <path d="M22 10.05c0-4.66-4.486-8.45-10-8.45S2 5.39 2 10.05c0 4.18 3.518 7.69 8.27 8.36.322.07.76.24.96.65.176.36.115.93.056 1.29-.06.37-.282 1.5-.342 1.81-.078.4-.363 1.57 1.57.85 1.8-1.12 9.77-5.74 9.77-13.06l.004-.1-.004.1zM8.537 13.07a.38.38 0 01-.38.38H5.974a.38.38 0 01-.38-.38V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v4.99h1.44a.38.38 0 01.38.38l.003.38zm2.66.38h-.36a.38.38 0 01-.38-.38V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v6.13a.38.38 0 01-.38.38zm5.286 0h-.39a.37.37 0 01-.33-.2l-2.43-3.64v3.46a.38.38 0 01-.38.38h-.36a.38.38 0 01-.38-.38V7.32c0-.28.32-.44.55-.26l2.45 3.67V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v6.13zm4.017-3.07h-1.44V9.61h1.44c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38h-1.44V7.32h1.44c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38H18.7c-.21 0-.38.17-.38.38v6.13c0 .21.17.38.38.38h2.15c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38z"/>
+      </svg>
+    </div>
+    <div class="line-support-text">
+      <span class="line-support-label">ติดต่อสอบถาม</span>
+      <span class="line-support-msg">หากเงินไม่เข้าคลิก</span>
+    </div>
+  </a>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

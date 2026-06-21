@@ -1,0 +1,20 @@
+[
+  {
+    "id": "32d5b98c-133f-49bd-993d-fa3afe290025",
+    "userId": "54731956-b9f2-4079-8c64-6696f991b564",
+    "amount": 2,
+    "slipFileName": "slip_1782030287102.png",
+    "status": "approved",
+    "createdAt": "2026-06-21T08:24:47.117Z",
+    "approvedAt": "2026-06-21T08:25:43.051Z"
+  },
+  {
+    "id": "ec850dea-7ba9-4143-98fb-4f6c7a8c611d",
+    "userId": "54731956-b9f2-4079-8c64-6696f991b564",
+    "amount": 30,
+    "slipFileName": "slip_1782031412717.png",
+    "status": "approved",
+    "createdAt": "2026-06-21T08:43:32.787Z",
+    "approvedAt": "2026-06-21T08:44:20.677Z"
+  }
+]

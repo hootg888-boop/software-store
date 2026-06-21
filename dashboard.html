@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard - จัดการบัญชีและซื้อโปรแกรมทำงานออนไลน์">
+  <title>Dashboard - ขายโปรแกรมทำงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Top Bar -->
+    <div class="top-bar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <span class="sidebar-logo">ขายโปรแกรมทำงาน</span>
+      <div></div>
+    </div>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">🖥️ ขายโปรแกรมทำงาน</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userAvatar">U</div>
+        <div>
+          <div class="user-name" id="userName">ผู้ใช้</div>
+          <div class="user-balance" id="userBalance">฿0.00</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-section="home">🏠 หน้าหลัก</div>
+        <div class="nav-item" data-section="topup">💳 เติมเงิน</div>
+        <div class="nav-item" data-section="store">🛒 ซื้อโปรแกรม</div>
+        <div class="nav-item" data-section="history">📋 ประวัติการซื้อ</div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="nav-item" id="logoutBtn">🚪 ออกจากระบบ</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- HOME SECTION -->
+      <section class="content-section active" id="section-home">
+        <h1 class="page-title">ยินดีต้อนรับ 👋</h1>
+        <p class="page-subtitle">จัดการบัญชีและซื้อโปรแกรมได้ที่นี่</p>
+
+        <div class="balance-card glass-card">
+          <div class="balance-label">ยอดเงินคงเหลือ</div>
+          <div class="balance-amount" id="homeBalance">฿0.00</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card glass-card" onclick="switchSection('store')">
+            <div class="stat-icon">🛒</div>
+            <div>
+              <div class="stat-value" id="homeProductCount">0</div>
+              <div class="stat-label">โปรแกรมทั้งหมด</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card" onclick="switchSection('history')">
+            <div class="stat-icon">📦</div>
+            <div>
+              <div class="stat-value" id="homePurchaseCount">0</div>
+              <div class="stat-label">โปรแกรมที่ซื้อแล้ว</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card" onclick="switchSection('topup')">
+            <div class="stat-icon">💳</div>
+            <div>
+              <div class="stat-label">เติมเงินเข้าบัญชี</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOPUP SECTION -->
+      <section class="content-section" id="section-topup">
+        <h1 class="page-title">💳 เติมเงิน</h1>
+        <p class="page-subtitle">โอนเงินแล้วอัปโหลดสลิปเพื่อเติมเงินเข้าบัญชี</p>
+
+        <div class="topup-info glass-card">
+          <h3 style="margin-bottom:16px">ช่องทางการโอนเงิน</h3>
+          <div class="payment-method">
+            <span style="font-size:24px">📱</span>
+            <div>
+              <div class="payment-label">TrueMoney Wallet</div>
+              <div class="payment-number">080-112-5319</div>
+            </div>
+          </div>
+          <div class="payment-method">
+            <span style="font-size:24px">🏦</span>
+            <div>
+              <div class="payment-label">พร้อมเพย์ (PromptPay)</div>
+              <div class="payment-number">080-112-5319</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="margin-bottom:20px">อัปโหลดสลิปการโอน</h3>
+          <form id="topupForm">
+            <div class="form-group">
+              <label class="form-label">จำนวนเงินที่โอน (บาท)</label>
+              <input type="number" class="form-input" id="topupAmount" placeholder="เช่น 100" min="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">สลิปการโอน</label>
+              <div class="slip-upload" id="slipDropzone">
+                <div class="slip-icon">📤</div>
+                <div class="slip-text">คลิกหรือลากไฟล์สลิปมาวางที่นี่</div>
+                <div class="slip-text" style="font-size:12px;margin-top:8px">รองรับ JPG, PNG, PDF</div>
+                <input type="file" id="slipFile" accept="image/*,.pdf" style="display:none">
+              </div>
+              <div id="slipPreview" style="margin-top:12px;display:none">
+                <img id="slipPreviewImg" style="max-width:200px;border-radius:8px">
+                <p id="slipFileName" style="font-size:13px;color:#7a7a95;margin-top:8px"></p>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="topupSubmitBtn">ส่งสลิปเติมเงิน</button>
+          </form>
+        </div>
+
+        <h3 style="margin-top:32px;margin-bottom:16px">ประวัติการเติมเงิน</h3>
+        <div id="topupHistory"></div>
+      </section>
+
+      <!-- STORE SECTION -->
+      <section class="content-section" id="section-store">
+        <h1 class="page-title">🛒 ซื้อโปรแกรม</h1>
+        <p class="page-subtitle">เลือกโปรแกรมที่ต้องการแล้วกดซื้อได้เลย</p>
+        <div class="product-grid" id="productGrid"></div>
+        <div id="noProducts" style="display:none;text-align:center;padding:60px 20px">
+          <div style="font-size:64px;margin-bottom:16px">📭</div>
+          <p style="color:#7a7a95">ยังไม่มีโปรแกรมในขณะนี้</p>
+        </div>
+      </section>
+
+      <!-- HISTORY SECTION -->
+      <section class="content-section" id="section-history">
+        <h1 class="page-title">📋 ประวัติการซื้อ</h1>
+        <p class="page-subtitle">รายการโปรแกรมที่คุณซื้อแล้ว</p>
+        <div class="purchase-list" id="purchaseList"></div>
+        <div id="noPurchases" style="display:none;text-align:center;padding:60px 20px">
+          <div style="font-size:64px;margin-bottom:16px">🛍️</div>
+          <p style="color:#7a7a95">คุณยังไม่มีประวัติการซื้อ</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Purchase Detail Modal -->
+  <div class="modal-overlay" id="purchaseModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3>รายละเอียดการซื้อ</h3>
+        <button class="modal-close" onclick="closePurchaseModal()">✕</button>
+      </div>
+      <div id="purchaseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Slip Verification Loading Modal -->
+  <div class="modal-overlay" id="verifyModal">
+    <div class="modal-content glass-card" style="text-align:center;padding:48px">
+      <div class="spinner" style="margin:0 auto 24px"></div>
+      <h3 id="verifyTitle">กำลังตรวจสอบสลิป...</h3>
+      <p id="verifyMessage" style="color:#7a7a95;margin-top:8px">กรุณารอสักครู่</p>
+    </div>
+  </div>
+
+  <!-- Floating LINE Support Widget -->
+  <a href="https://line.me/ti/p/YM46mg6_QN" target="_blank" rel="noopener noreferrer" class="line-support-widget">
+    <div class="line-logo-container">
+      <svg viewBox="0 0 24 24">
+        <path d="M22 10.05c0-4.66-4.486-8.45-10-8.45S2 5.39 2 10.05c0 4.18 3.518 7.69 8.27 8.36.322.07.76.24.96.65.176.36.115.93.056 1.29-.06.37-.282 1.5-.342 1.81-.078.4-.363 1.57 1.57.85 1.8-1.12 9.77-5.74 9.77-13.06l.004-.1-.004.1zM8.537 13.07a.38.38 0 01-.38.38H5.974a.38.38 0 01-.38-.38V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v4.99h1.44a.38.38 0 01.38.38l.003.38zm2.66.38h-.36a.38.38 0 01-.38-.38V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v6.13a.38.38 0 01-.38.38zm5.286 0h-.39a.37.37 0 01-.33-.2l-2.43-3.64v3.46a.38.38 0 01-.38.38h-.36a.38.38 0 01-.38-.38V7.32c0-.28.32-.44.55-.26l2.45 3.67V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v6.13zm4.017-3.07h-1.44V9.61h1.44c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38h-1.44V7.32h1.44c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38H18.7c-.21 0-.38.17-.38.38v6.13c0 .21.17.38.38.38h2.15c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38z"/>
+      </svg>
+    </div>
+    <div class="line-support-text">
+      <span class="line-support-label">ติดต่อสอบถาม</span>
+      <span class="line-support-msg">หากเงินไม่เข้าคลิก</span>
+    </div>
+  </a>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

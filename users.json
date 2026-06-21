@@ -1,0 +1,38 @@
+[
+  {
+    "id": "165e396f-33b2-4ced-9674-c8f71ce96828",
+    "username": "natthaphononsrirte",
+    "password": "$2a$10$mM7x386ikMmyTtjpK8uK5OyUps35faJIDlqqceNu5T70gCrrmyO9m",
+    "displayName": "Admin",
+    "balance": 0,
+    "role": "admin",
+    "createdAt": "2026-06-21T07:23:45.563Z"
+  },
+  {
+    "id": "cd8e0f3a-5d2b-4451-8df6-13c2a06b7a69",
+    "username": "natt",
+    "password": "$2a$10$lNyVdUnFHYf2tfXl042sXufySET8v2swPeUs39HCcrLO6jEdj280e",
+    "displayName": "natt",
+    "balance": 0,
+    "role": "user",
+    "createdAt": "2026-06-21T07:25:29.402Z"
+  },
+  {
+    "id": "54731956-b9f2-4079-8c64-6696f991b564",
+    "username": "natt2",
+    "password": "$2a$10$kWVcw.I9x/4bzAoqT8nC1efOzr8JxEYl.4AyiJPWDPPWUginQVloq",
+    "displayName": "natt2",
+    "balance": 32,
+    "role": "user",
+    "createdAt": "2026-06-21T08:24:21.475Z"
+  },
+  {
+    "id": "3e875613-83f1-4ced-bf15-e6ffae43b134",
+    "username": "admin",
+    "password": "$2a$10$/dq2HoPLO7DcgqbR3mTzFulaFVoQXRPr9ji6Y95yX93dkXgcYIRkG",
+    "displayName": "Admin",
+    "balance": 0,
+    "role": "admin",
+    "createdAt": "2026-06-21T09:27:53.695Z"
+  }
+]

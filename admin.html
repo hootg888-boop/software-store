@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Panel - จัดการระบบขายโปรแกรมทำงาน">
+  <title>Admin - ขายโปรแกรมทำงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Top Bar -->
+    <div class="top-bar">
+      <button class="hamburger" id="hamburgerBtn">☰</button>
+      <span class="sidebar-logo">Admin Panel</span>
+      <div></div>
+    </div>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">⚙️ Admin Panel</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="adminAvatar">A</div>
+        <div>
+          <div class="user-name" id="adminName">Admin</div>
+          <div class="user-balance" style="color:#ff6b00">ผู้ดูแลระบบ</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-section="admin-home">🏠 แดชบอร์ด</div>
+        <div class="nav-item" data-section="admin-products">📦 จัดการโปรแกรม</div>
+        <div class="nav-item" data-section="admin-topups">💳 อนุมัติเติมเงิน</div>
+        <div class="nav-item" data-section="admin-users">👥 สมาชิก</div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="nav-item" id="logoutBtn">🚪 ออกจากระบบ</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- ADMIN HOME SECTION -->
+      <section class="content-section active" id="section-admin-home">
+        <h1 class="page-title">แดชบอร์ดผู้ดูแล 📊</h1>
+        <p class="page-subtitle">ภาพรวมระบบทั้งหมด</p>
+
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-icon">👥</div>
+            <div>
+              <div class="stat-value" id="statUsers">0</div>
+              <div class="stat-label">สมาชิกทั้งหมด</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon">📦</div>
+            <div>
+              <div class="stat-value" id="statProducts">0</div>
+              <div class="stat-label">โปรแกรมทั้งหมด</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon">💰</div>
+            <div>
+              <div class="stat-value" id="statRevenue" style="font-size:20px">฿0.00</div>
+              <div class="stat-label">รายได้ทั้งหมด</div>
+            </div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-icon">💳</div>
+            <div>
+              <div class="stat-value" id="statTopups" style="font-size:20px">฿0.00</div>
+              <div class="stat-label">ยอดเติมเงินทั้งหมด</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMIN PRODUCTS SECTION -->
+      <section class="content-section" id="section-admin-products">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+          <div>
+            <h1 class="page-title" style="margin-bottom:4px">📦 จัดการโปรแกรม</h1>
+            <p class="page-subtitle" style="margin-bottom:0">เพิ่ม แก้ไข หรือลบโปรแกรม</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAddProductModal()">+ เพิ่มโปรแกรม</button>
+        </div>
+        <div id="productList"></div>
+      </section>
+
+      <!-- ADMIN TOPUPS SECTION -->
+      <section class="content-section" id="section-admin-topups">
+        <h1 class="page-title">💳 อนุมัติเติมเงิน</h1>
+        <p class="page-subtitle">ตรวจสอบและอนุมัติคำขอเติมเงิน</p>
+        <div id="topupList"></div>
+      </section>
+
+      <!-- ADMIN USERS SECTION -->
+      <section class="content-section" id="section-admin-users">
+        <h1 class="page-title">👥 สมาชิก</h1>
+        <p class="page-subtitle">รายชื่อสมาชิกทั้งหมดในระบบ</p>
+        <div class="glass-card" style="overflow-x:auto">
+          <table class="admin-table" id="userTable">
+            <thead>
+              <tr>
+                <th>ชื่อผู้ใช้</th>
+                <th>ชื่อที่แสดง</th>
+                <th>ยอดเงิน</th>
+                <th>บทบาท</th>
+                <th>วันที่สมัคร</th>
+              </tr>
+            </thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal-overlay" id="addProductModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3>เพิ่มโปรแกรมใหม่</h3>
+        <button class="modal-close" onclick="closeAddProductModal()">✕</button>
+      </div>
+      <form id="addProductForm">
+        <div class="form-group">
+          <label class="form-label">ชื่อโปรแกรม</label>
+          <input type="text" class="form-input" id="prodName" placeholder="เช่น โปรแกรมบัญชี" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">คำอธิบาย</label>
+          <textarea class="form-input form-control" id="prodDesc" rows="3" placeholder="รายละเอียดของโปรแกรม"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ราคา (บาท)</label>
+          <input type="number" class="form-input" id="prodPrice" placeholder="เช่น 299" min="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">หมวดหมู่</label>
+          <select class="form-input form-control" id="prodCategory">
+            <option value="general">ทั่วไป</option>
+            <option value="office">สำนักงาน</option>
+            <option value="design">ออกแบบ</option>
+            <option value="utility">ยูทิลิตี้</option>
+            <option value="other">อื่นๆ</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ไฟล์โปรแกรม</label>
+          <div class="file-input-wrapper">
+            <label class="file-input-label" for="prodFile">📁 เลือกไฟล์</label>
+            <input type="file" id="prodFile" required>
+            <span id="prodFileName" style="font-size:13px;color:#7a7a95;margin-left:12px"></span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="addProductBtn">เพิ่มโปรแกรม</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div class="modal-overlay" id="editProductModal">
+    <div class="modal-content glass-card">
+      <div class="modal-header">
+        <h3>แก้ไขโปรแกรม</h3>
+        <button class="modal-close" onclick="closeEditProductModal()">✕</button>
+      </div>
+      <form id="editProductForm">
+        <input type="hidden" id="editProdId">
+        <div class="form-group">
+          <label class="form-label">ชื่อโปรแกรม</label>
+          <input type="text" class="form-input" id="editProdName" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">คำอธิบาย</label>
+          <textarea class="form-input form-control" id="editProdDesc" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">ราคา (บาท)</label>
+          <input type="number" class="form-input" id="editProdPrice" min="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">หมวดหมู่</label>
+          <select class="form-input form-control" id="editProdCategory">
+            <option value="general">ทั่วไป</option>
+            <option value="office">สำนักงาน</option>
+            <option value="design">ออกแบบ</option>
+            <option value="utility">ยูทิลิตี้</option>
+            <option value="other">อื่นๆ</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">บันทึกการเปลี่ยนแปลง</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Slip Viewer Modal -->
+  <div class="modal-overlay" id="slipViewModal">
+    <div class="modal-content glass-card" style="text-align:center">
+      <div class="modal-header">
+        <h3>สลิปการโอน</h3>
+        <button class="modal-close" onclick="closeSlipModal()">✕</button>
+      </div>
+      <img id="slipViewImg" style="max-width:100%;max-height:70vh;border-radius:12px;margin-top:12px" alt="Slip Image">
+    </div>
+  </div>
+
+  <!-- Floating LINE Support Widget -->
+  <a href="https://line.me/ti/p/YM46mg6_QN" target="_blank" rel="noopener noreferrer" class="line-support-widget">
+    <div class="line-logo-container">
+      <svg viewBox="0 0 24 24">
+        <path d="M22 10.05c0-4.66-4.486-8.45-10-8.45S2 5.39 2 10.05c0 4.18 3.518 7.69 8.27 8.36.322.07.76.24.96.65.176.36.115.93.056 1.29-.06.37-.282 1.5-.342 1.81-.078.4-.363 1.57 1.57.85 1.8-1.12 9.77-5.74 9.77-13.06l.004-.1-.004.1zM8.537 13.07a.38.38 0 01-.38.38H5.974a.38.38 0 01-.38-.38V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v4.99h1.44a.38.38 0 01.38.38l.003.38zm2.66.38h-.36a.38.38 0 01-.38-.38V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v6.13a.38.38 0 01-.38.38zm5.286 0h-.39a.37.37 0 01-.33-.2l-2.43-3.64v3.46a.38.38 0 01-.38.38h-.36a.38.38 0 01-.38-.38V7.32c0-.28.32-.44.55-.26l2.45 3.67V7.32a.38.38 0 01.38-.38h.36a.38.38 0 01.38.38v6.13zm4.017-3.07h-1.44V9.61h1.44c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38h-1.44V7.32h1.44c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38H18.7c-.21 0-.38.17-.38.38v6.13c0 .21.17.38.38.38h2.15c.21 0 .38-.17.38-.38v-.36a.38.38 0 01-.38-.38z"/>
+      </svg>
+    </div>
+    <div class="line-support-text">
+      <span class="line-support-label">ติดต่อสอบถาม</span>
+      <span class="line-support-msg">หากเงินไม่เข้าคลิก</span>
+    </div>
+  </a>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
