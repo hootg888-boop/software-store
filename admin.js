@@ -85,7 +85,7 @@ async function loadStats() {
     document.getElementById('statRevenue').textContent = formatCurrency(data.totalRevenue);
     document.getElementById('statTopups').textContent = formatCurrency(data.totalTopups);
   } catch (err) {
-    showToast('�������ö��ŴʶԵ���', 'error');
+    showToast('Could not load stats', 'error');
   }
 }
 
@@ -96,7 +96,7 @@ async function loadProducts() {
     allProducts = data.products;
     renderProducts();
   } catch (err) {
-    showToast('�������ö��Ŵ��¡���Թ�����', 'error');
+    showToast('Could not load products', 'error');
   }
 }
 
@@ -105,8 +105,8 @@ function renderProducts() {
   if (allProducts.length === 0) {
     container.innerHTML = `
       <div class="glass-card" style="text-align:center;padding:48px">
-        <div style="font-size:64px;margin-bottom:16px">??</div>
-        <p style="color:#7a7a95">�ѧ������Թ��� ������ "���������" �����������</p>
+        <div style="font-size:64px;margin-bottom:16px">Box</div>
+        <p style="color:#7a7a95">No products yet. Add a program to get started.</p>
       </div>
     `;
     return;
@@ -117,24 +117,24 @@ function renderProducts() {
       <table class="admin-table">
         <thead>
           <tr>
-            <th>���������</th>
-            <th>��͸Ժ��</th>
-            <th>�Ҥ�</th>
-            <th>��Ǵ����</th>
-            <th>�Ѵ���</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
           ${allProducts.map(p => `
             <tr>
-              <td style="font-weight:600">?? ${escapeHtml(p.name)}</td>
+              <td style="font-weight:600">${escapeHtml(p.name)}</td>
               <td style="color:#7a7a95;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(p.description || '-')}</td>
               <td style="color:#ff6b00;font-weight:600">${formatCurrency(p.price)}</td>
               <td><span class="badge badge-pending">${getCategoryLabel(p.category)}</span></td>
               <td>
                 <div style="display:flex;gap:8px">
-                  <button class="btn btn-secondary btn-sm" onclick="openEditProductModal('${p.id}')">?? ���</button>
-                  <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">??? ź</button>
+                  <button class="btn btn-secondary btn-sm" onclick="openEditProductModal('${p.id}')">Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Delete</button>
                 </div>
               </td>
             </tr>
@@ -147,13 +147,13 @@ function renderProducts() {
 
 function getCategoryLabel(category) {
   const labels = {
-    general: '�����',
-    office: '�ӹѡ�ҹ',
-    design: '�͡Ẻ',
-    utility: '�ٷ��Ե��',
-    other: '����'
+    general: 'General',
+    office: 'Office',
+    design: 'Design',
+    utility: 'Utility',
+    other: 'Other'
   };
-  return labels[category] || category || '�����';
+  return labels[category] || category || 'General';
 }
 
 // Add Product Modal
@@ -183,7 +183,7 @@ document.getElementById('addProductForm').addEventListener('submit', async (e) =
   e.preventDefault();
   const btn = document.getElementById('addProductBtn');
   btn.disabled = true;
-  btn.textContent = '���ѧ����...';
+  btn.textContent = 'Adding...';
 
   try {
     const formData = new FormData();
@@ -194,7 +194,7 @@ document.getElementById('addProductForm').addEventListener('submit', async (e) =
     formData.append('file', document.getElementById('prodFile').files[0]);
 
     await api('/api/admin/products', { method: 'POST', body: formData });
-    showToast('�����Թ��������!', 'success');
+    showToast('Product added', 'success');
     closeAddProductModal();
     await loadProducts();
     await loadStats();
@@ -202,7 +202,7 @@ document.getElementById('addProductForm').addEventListener('submit', async (e) =
     showToast(err.message, 'error');
   } finally {
     btn.disabled = false;
-    btn.textContent = '���������';
+    btn.textContent = 'Add Program';
   }
 });
 
@@ -233,7 +233,7 @@ document.getElementById('editProductForm').addEventListener('submit', async (e) 
   const id = document.getElementById('editProdId').value;
   const submitBtn = e.target.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
-  submitBtn.textContent = '���ѧ�ѹ�֡...';
+  submitBtn.textContent = 'Saving...';
 
   try {
     await api(`/api/admin/products/${id}`, {
@@ -246,24 +246,24 @@ document.getElementById('editProductForm').addEventListener('submit', async (e) 
         category: document.getElementById('editProdCategory').value
       })
     });
-    showToast('����Թ��������!', 'success');
+    showToast('Product saved', 'success');
     closeEditProductModal();
     await loadProducts();
   } catch (err) {
     showToast(err.message, 'error');
   } finally {
     submitBtn.disabled = false;
-    submitBtn.textContent = '�ѹ�֡�������¹�ŧ';
+    submitBtn.textContent = 'Save changes';
   }
 });
 
 // Delete product
 async function deleteProduct(id) {
-  if (!confirm('�׹�ѹź�Թ��ҹ��? ���ź���������ö��͹��Ѻ��')) return;
+  if (!confirm('Delete this product? This cannot be undone.')) return;
 
   try {
     await api(`/api/admin/products/${id}`, { method: 'DELETE' });
-    showToast('ź�Թ��������', 'success');
+    showToast('Product deleted', 'success');
     await loadProducts();
     await loadStats();
   } catch (err) {
@@ -278,7 +278,7 @@ async function loadTopups() {
     allTopups = data.topups;
     renderTopups();
   } catch (err) {
-    showToast('�������ö��Ŵ��¡������Թ��', 'error');
+    showToast('Could not load topups', 'error');
   }
 }
 
@@ -287,8 +287,8 @@ function renderTopups() {
   if (allTopups.length === 0) {
     container.innerHTML = `
       <div class="glass-card" style="text-align:center;padding:48px">
-        <div style="font-size:64px;margin-bottom:16px">??</div>
-        <p style="color:#7a7a95">�ѧ����դӢ�����Թ</p>
+        <div style="font-size:64px;margin-bottom:16px">Slip</div>
+        <p style="color:#7a7a95">No topup requests yet.</p>
       </div>
     `;
     return;
@@ -301,12 +301,12 @@ function renderTopups() {
   let html = '';
 
   if (pending.length > 0) {
-    html += `<h3 style="margin-bottom:16px;color:#f0b429">? �͵�Ǩ�ͺ (${pending.length})</h3>`;
+    html += `<h3 style="margin-bottom:16px;color:#f0b429">Pending (${pending.length})</h3>`;
     html += pending.map(t => renderTopupCard(t, true)).join('');
   }
 
   if (processed.length > 0) {
-    html += `<h3 style="margin:24px 0 16px;color:#7a7a95">���Թ������� (${processed.length})</h3>`;
+    html += `<h3 style="margin:24px 0 16px;color:#7a7a95">Processed (${processed.length})</h3>`;
     html += processed.map(t => renderTopupCard(t, false)).join('');
   }
 
@@ -326,14 +326,14 @@ function renderTopupCard(t, showActions) {
             <span style="font-weight:700;font-size:18px;color:#ff6b00">${formatCurrency(t.amount)}</span>
             ${statusBadge}
           </div>
-          <div style="font-size:14px;color:#7a7a95;margin-bottom:4px">?? ${escapeHtml(username)}</div>
-          <div style="font-size:13px;color:#7a7a95">?? ${formatDate(t.createdAt)}</div>
+          <div style="font-size:14px;color:#7a7a95;margin-bottom:4px">User: ${escapeHtml(username)}</div>
+          <div style="font-size:13px;color:#7a7a95">Date: ${formatDate(t.createdAt)}</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          ${slipUrl ? `<button class="btn btn-secondary btn-sm" onclick="viewSlip('${escapeHtml(t.slipFileName)}')">??? ����Ի</button>` : '<span style="color:#7a7a95;font-size:13px">�������Ի</span>'}
+          ${slipUrl ? `<button class="btn btn-secondary btn-sm" onclick="viewSlip('${escapeHtml(t.slipFileName)}')">View slip</button>` : '<span style="color:#7a7a95;font-size:13px">No slip</span>'}
           ${showActions ? `
-            <button class="btn btn-success btn-sm" onclick="approveTopup('${t.id}')">? ͹��ѵ�</button>
-            <button class="btn btn-danger btn-sm" onclick="rejectTopup('${t.id}')">? ����ʸ</button>
+            <button class="btn btn-success btn-sm" onclick="approveTopup('${t.id}')">Approve</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectTopup('${t.id}')">Reject</button>
           ` : ''}
         </div>
       </div>
@@ -343,18 +343,18 @@ function renderTopupCard(t, showActions) {
 
 function getStatusBadge(status) {
   if (status === 'auto_approved' || status === 'approved') {
-    return '<span class="badge badge-approved">? ͹��ѵ�����</span>';
+    return '<span class="badge badge-approved">Approved</span>'; 
   } else if (status === 'rejected') {
-    return '<span class="badge badge-rejected">? �١����ʸ</span>';
+    return '<span class="badge badge-rejected">Rejected</span>'; 
   }
-  return '<span class="badge badge-pending">? �͵�Ǩ�ͺ</span>';
+  return '<span class="badge badge-pending">Pending</span>'; 
 }
 
 async function approveTopup(id) {
-  if (!confirm('�׹�ѹ͹��ѵԡ������Թ���?')) return;
+  if (!confirm('Approve this topup?')) return;
   try {
     await api(`/api/admin/topup/approve/${id}`, { method: 'POST' });
-    showToast('͹��ѵ������', 'success');
+    showToast('Topup approved', 'success');
     await loadTopups();
     await loadStats();
   } catch (err) {
@@ -363,10 +363,10 @@ async function approveTopup(id) {
 }
 
 async function rejectTopup(id) {
-  if (!confirm('�׹�ѹ����ʸ�������Թ���?')) return;
+  if (!confirm('Reject this topup?')) return;
   try {
     await api(`/api/admin/topup/reject/${id}`, { method: 'POST' });
-    showToast('����ʸ�����', 'info');
+    showToast('Topup rejected', 'info');
     await loadTopups();
   } catch (err) {
     showToast(err.message, 'error');
@@ -395,7 +395,7 @@ async function loadUsers() {
     allUsers = data.users;
     renderUsers();
   } catch (err) {
-    showToast('�������ö��Ŵ��ª�����Ҫԡ��', 'error');
+    showToast('Could not load users', 'error');
   }
 }
 
@@ -404,7 +404,7 @@ function renderUsers() {
   if (allUsers.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="5" style="text-align:center;padding:40px;color:#7a7a95">�ѧ�������Ҫԡ</td>
+        <td colspan="5" style="text-align:center;padding:40px;color:#7a7a95">No users yet</td>
       </tr>
     `;
     return;
@@ -417,7 +417,7 @@ function renderUsers() {
       <td style="color:#ff6b00;font-weight:600">${formatCurrency(u.balance)}</td>
       <td>
         <span class="badge ${u.role === 'admin' ? 'badge-approved' : 'badge-pending'}">
-          ${u.role === 'admin' ? '?? Admin' : '?? User'}
+          ${u.role === 'admin' ? 'Admin' : 'User'}
         </span>
       </td>
       <td style="color:#7a7a95">${formatDate(u.createdAt)}</td>
