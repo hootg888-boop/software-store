@@ -25,7 +25,24 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 app.use('/uploads', express.static(UPLOADS_DIR));
+
+app.get('/css/:filename', (req, res, next) => {
+    const fallbackPath = path.join(__dirname, req.params.filename);
+    if (fs.existsSync(fallbackPath)) {
+        return res.sendFile(fallbackPath);
+    }
+    next();
+});
+
+app.get('/js/:filename', (req, res, next) => {
+    const fallbackPath = path.join(__dirname, req.params.filename);
+    if (fs.existsSync(fallbackPath)) {
+        return res.sendFile(fallbackPath);
+    }
+    next();
+});
 
 // ============================================================
 // Data Helper Functions
@@ -761,8 +778,11 @@ app.get('*', (req, res) => {
     // Only serve index.html for non-API routes
     if (!req.path.startsWith('/api/')) {
         const indexPath = path.join(__dirname, 'public', 'index.html');
+        const rootIndexPath = path.join(__dirname, 'index.html');
         if (fs.existsSync(indexPath)) {
             res.sendFile(indexPath);
+        } else if (fs.existsSync(rootIndexPath)) {
+            res.sendFile(rootIndexPath);
         } else {
             res.status(404).send('index.html not found. Please create public/index.html');
         }
